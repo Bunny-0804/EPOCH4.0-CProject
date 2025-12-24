@@ -70,6 +70,21 @@ void viewTasks() {
     }
 }
 
+void viewCompletedTasks(int compare) {
+    if (count == 0) {
+        printf("No tasks available.\n");
+        return;
+    }
+    printf("\n%-3s %-30s %-10s %-15s %-10s\n", "#", "Description", "Priority", "Category", "Status");
+    printf("----------------------------------------------------------------\n");
+    for (int i = 0; i < count; i++) {
+        if(tasks[i].completed == compare)
+        printf("%-3d %-30s %-10s %-15s %-10s\n", i + 1, tasks[i].description, 
+               tasks[i].priority, tasks[i].category, 
+               compare ? "Pending":"Done");
+    }
+}
+
 void editTask() {
     int id;
     printf("Enter task number to edit: ");
@@ -152,13 +167,15 @@ int main() {
         printf("\n=== ENHANCED TO-DO LIST ===\n");
         printf("1. Add Task\n");
         printf("2. View All Tasks\n");
-        printf("3. Edit Task\n");
-        printf("4. Remove Task\n");
-        printf("5. Mark Complete\n");
-        printf("6. Sort by Priority\n");
-        printf("7. Search Tasks\n");
-        printf("8. Save & Exit\n");
-        printf("Enter choice (1-8): ");
+        printf("3. View Completed Tasks\n");
+        printf("4. View Tasks that are yet to be completed\n");
+        printf("5. Edit Task\n");
+        printf("6. Remove Task\n");
+        printf("7. Mark Complete\n");
+        printf("8. Sort by Priority\n");
+        printf("9. Search Tasks\n");
+        printf("10. Save & Exit\n");
+        printf("Enter choice (1-10): ");
         
         if (scanf("%d", &choice) != 1) {
             printf("Please enter a valid number!\n");
@@ -169,13 +186,16 @@ int main() {
         switch (choice) {
             case 1: addTask(); break;
             case 2: viewTasks(); break;
-            case 3: editTask(); break;
-            case 4: removeTask(); break;
-            case 5: markComplete(); break;
-            case 6: sortTasks(); break;
-            case 7: searchTasks(); break;
-            case 8: saveTasks(); printf("Tasks saved. Goodbye!\n"); return 0;
-            default: printf("Invalid choice! Please enter 1-8.\n");
+            case 3: viewCompletedTasks(0); break;
+            case 4: viewCompletedTasks(1); break;
+            case 5: editTask(); break;
+            case 6: removeTask(); break;
+            case 7: markComplete(); break;
+            case 8: sortTasks(); break;
+            case 9: searchTasks(); break;
+            case 10: saveTasks(); printf("Tasks saved. Goodbye!\n"); return 0;
+            default: printf("Invalid choice! Please enter 1-10.\n");
         }
     }
 }
+
